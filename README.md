@@ -83,20 +83,31 @@ Každý push do větve `main` automaticky nasadí novou verzi webu.
 
 ## Běžný pracovní postup
 
-```cmd
-cd /d C:\GIT\web
-git pull
-git status
+1. Vytvoř pracovní větev z aktuálního `origin/main`. Název `docs/uprava-readme` nahraď názvem své změny.
 
-REM upravit soubory
+   ```cmd
+   cd /d C:\GIT\web
+   git status --short
+   git fetch origin
+   git switch -c docs/uprava-readme origin/main
+   ```
 
-git status
-git add .
-git commit -m "Popis zmeny"
-git push
-```
+   Pokud `git status --short` vypíše rozpracované změny, vyřeš je před založením větve.
 
-Po pushi je potřeba ověřit příslušnou URL na doméně `ondrejfila.cz`.
+2. Po úpravě souborů zkontroluj `git status` a `git diff`. Do commitu přidej jen soubory, které patří ke změně. Před commitem zkontroluj jejich obsah pomocí `git diff --staged`.
+
+   ```cmd
+   git status
+   git diff
+   git add README.md
+   git diff --staged
+   git commit -m "Uprav pracovní postup v README"
+   git push -u origin docs/uprava-readme
+   ```
+
+3. Na GitHubu otevři pull request z pracovní větve do `main`. V záložce **Files changed** ověř celý rozsah změn. Pokud GitHub zobrazí automatické kontroly, ověř jejich výsledek před sloučením.
+
+4. Sloučení PR aktualizuje `main` a spustí nasazení přes GitHub Pages. Po dokončení nasazení ověř dotčenou stránku na `ondrejfila.cz`, pokud se změna týká webu.
 
 ## Důležité poznámky
 
